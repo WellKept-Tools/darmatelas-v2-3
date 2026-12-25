@@ -72,7 +72,7 @@ h1{font-size:clamp(56px,min(6.8vw,10.2vh),126px);margin-top:1.2vh}h1 em{color:#8
 .fabric span{position:absolute;top:50%;left:50%;translate:-50% -50%;width:27%;aspect-ratio:1;border-radius:50%;box-shadow:0 7px 32px #32160046 inset,0 -8px 22px #ffffff90 inset;opacity:0;transition:opacity .3s;pointer-events:none}
 .under{bottom:clamp(22px,4svh,54px);height:56px;font-size:14px}.palette{gap:14px}.swatch{border-radius:50%;width:37px;height:37px;position:relative;box-shadow:0 1px 6px #27120033;outline:1px solid currentColor;outline-offset:3px;object-fit:cover}
 .shade{display:flex;align-items:center;gap:10px;min-height:44px}.shade:hover .swatch{outline-offset:5px}
-.material-name{margin-inline-start:3px;border-bottom:1px dotted currentColor}.caption{text-align:center;white-space:nowrap}.hint{justify-content:center;gap:9px;font-size:14px;margin:auto;min-height:35px}.hint svg{width:29px;height:21px}
+.caption{text-align:center;white-space:nowrap}.hint{justify-content:center;font-size:14px;margin:auto;min-height:35px}
 .dots{justify-content:center;gap:0;margin-top:4px}.dots button{height:22px;padding:0 5px;display:grid;place-items:center}.dots button:after{content:'';background:currentColor;width:6px;height:6px;border-radius:5px;opacity:.35;transition:width .4s}.dots button[aria-current]:after{width:23px;opacity:1}
 .film{gap:12px}.film span:first-child{height:37px;width:37px;border:1px solid currentColor}.film svg{width:16px}
 .purchase{min-height:var(--bar);padding:22px var(--edge);justify-content:space-between;gap:2.5vw;border-top:1px solid #50351e26;background:#fffcf7}
@@ -129,18 +129,18 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
 @media(max-width:620px){.checkout[open]{padding:18px 17px 15px;max-height:96dvh}.checkout[open] #heading{font-size:33px}.checkout[open] #heading:lang(ar){font-size:23px}.checkout .order-intro{font-size:14px;margin:4px auto 13px}.checkout .close{top:9px;right:8px;background:none}.order-line{grid-template-columns:31% 1fr;gap:2px 13px;padding:12px 0;font-size:14px}.order-lines{padding:0 10px}.mini{grid-row:span 2}.mini b{min-width:21px;top:-6px;font-size:12px;line-height:21px}.order-line>strong{grid-column:2}.order-line span{font-size:13px}.edit-order{margin-bottom:1px}.edit-order,.edit-order button{font-size:12px}.delivery-form{grid-template-columns:minmax(0,1fr);gap:10px}.field label{font-size:13px;margin-bottom:3px}.control{height:45px}.send-order{min-height:62px;font-size:19px;gap:14px}.send-order small{font-size:13px}.checkout-note{margin:0;font-size:12px}}
 [dir=rtl] h2{font-size:24px;line-height:1.4}[dir=rtl] .info h2{font-size:clamp(18px,1.46vw,32px)}
 @media(max-width:1150px){.action{flex-direction:column;gap:8px}.add{min-height:44px;font-size:14px}.dimensions{width:47vw}.shop{--edge:3.7vw}.tools{gap:15px}}
-@media(max-width:940px){nav{display:none}.tools .menu{display:grid;place-items:center}.exhibit{--width:68vw}.circle.left{left:12vw}.circle.right{right:12vw}.wing.left{right:92%}.wing.right{left:92%}.material-name{display:none}.purchase{gap:1vw}.info h2{font-size:22px}.info div{font-size:11px}.sizes button{font-size:10px}.action .primary{padding:0 16px;font-size:13px}.film span:last-child{display:none}}
+@media(max-width:940px){nav{display:none}.tools .menu{display:grid;place-items:center}.exhibit{--width:68vw}.circle.left{left:12vw}.circle.right{right:12vw}.wing.left{right:92%}.wing.right{left:92%}.purchase{gap:1vw}.info h2{font-size:22px}.info div{font-size:11px}.sizes button{font-size:10px}.action .primary{padding:0 16px;font-size:13px}.film span:last-child{display:none}}
 @media(max-width:760px),(max-aspect-ratio:9/10){
   .shop{--bar:230px;--edge:5.5vw;--head:clamp(60px,8svh,86px)}.stage{min-height:435px}.sets img{object-position:50% 50%}.logo{font-size:clamp(14px,4vw,22px)}.tools{gap:15px}.tools button{min-width:28px}.tools .menu{display:grid}.bag svg{width:21px}.language svg,nav{display:none}.language span{font-size:14px}
   .headline{top:calc(var(--head) + 3%)}h1{font-size:min(10.5vw,6.6svh);margin:9px auto 0}.tag{font-size:9px;letter-spacing:.17em;gap:10px}.tag i{width:20px}[dir=rtl] h1{font-size:min(7.4vw,5.3svh)}[dir=rtl] .tag{font-size:13px}
   .exhibit{--mid:54%;--width:min(100vw,66svh)}.piece{top:53%}.wing{display:none}.exhibit .circle{top:auto;bottom:48px;translate:0;width:40px;height:40px}.circle.left{left:var(--edge)}.circle.right{right:var(--edge)}.circle svg{width:19px}.spot{width:29px;height:29px}
-  .under{bottom:14px;height:34px;pointer-events:none}.under button{pointer-events:auto}.caption{bottom:0}.hint{font-size:12px;gap:6px}.hint svg{width:23px}.dots{margin-top:10px}.palette{gap:13px}.material-name,.film span:last-child{display:none}.swatch{height:29px;width:29px}.film span:first-child{height:33px;width:33px}
+  .under{bottom:14px;height:34px;pointer-events:none}.under button{pointer-events:auto}.caption{bottom:0}.hint{font-size:12px}.dots{margin-top:10px}.palette{gap:13px}.film span:last-child{display:none}.swatch{height:29px;width:29px}.film span:first-child{height:33px;width:33px}
   .purchase{padding:16px var(--edge) max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:13px 0;align-content:center}.info h2{font-size:26px}.info div{font-size:12px;margin-top:4px}.action{display:contents}.price{grid-area:1/2;align-self:center;font-size:21px}.dimensions,.action .primary{grid-column:1/3;width:100%}.labels{margin-bottom:5px;font-size:12px}.labels .link{font-size:11px}.action .primary{font-size:15px;min-height:48px}.sizes button{font-size:clamp(10px,2.69vw,14px);min-height:38px;letter-spacing:-.02em}.sizes{padding:3px}.sizes i{left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/6)}
   .shop[data-scene='3'] .sets img:nth-child(4){object-fit:cover;object-position:center}.fabric{width:86%;left:7%}
 }
 @media(max-height:730px) and (orientation:portrait){.shop{--bar:210px}.purchase{padding-block:12px;gap:8px}.stage{min-height:380px}.exhibit{--width:min(92vw,55svh)}.headline{top:var(--head)}.under{bottom:9px}.exhibit .circle{bottom:44px}.piece{top:51%}.hint{min-height:30px}.tag{font-size:8px}}
-@media(max-width:360px){.tools{gap:9px}.sizes button{font-size:9px}.info h2{font-size:23px}.info div{font-size:11px}.price{font-size:18px}.caption .hint{font-size:11px}.exhibit .circle{width:35px;height:35px}.hint svg{display:none}}
-@media(max-height:570px) and (orientation:landscape){.shop{--bar:88px;--head:48px}.stage{min-height:300px}.headline{top:var(--head)}.headline h1{font-size:36px;margin-top:0}.tag{display:none}.exhibit{--width:74vh;--mid:57%}.under{bottom:3px;height:40px}.dots,.hint svg{display:none}.wing{width:23vw}.exhibit .circle{top:48%;bottom:auto}.purchase{padding-block:12px}.piece{top:var(--mid)}.swatch{width:27px;height:27px}.hint{font-size:12px}}
+@media(max-width:360px){.tools{gap:9px}.sizes button{font-size:9px}.info h2{font-size:23px}.info div{font-size:11px}.price{font-size:18px}.caption .hint{font-size:11px}.exhibit .circle{width:35px;height:35px}}
+@media(max-height:570px) and (orientation:landscape){.shop{--bar:88px;--head:48px}.stage{min-height:300px}.headline{top:var(--head)}.headline h1{font-size:36px;margin-top:0}.tag{display:none}.exhibit{--width:74vh;--mid:57%}.under{bottom:3px;height:40px}.dots{display:none}.wing{width:23vw}.exhibit .circle{top:48%;bottom:auto}.purchase{padding-block:12px}.piece{top:var(--mid)}.swatch{width:27px;height:27px}.hint{font-size:12px}}
 .sizes button{width:calc(100% / var(--count))}.sizes i{width:calc((100% - 8px) / var(--count))}
 .buy-actions{display:flex;gap:10px;align-items:stretch;grid-column:1/-1}
 .buy-actions .primary{padding-inline:clamp(16px,1.35vw,30px);gap:8px}
@@ -156,7 +156,7 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
 .shop[data-scene='4'] .wrap{cursor:pointer}.shop[data-scene='4'] .spot{left:58%;top:51%}
 .shop[data-scene='1'] .spot{top:54%;left:56%}
 .shop[data-scene='0'] .view{margin-inline-start:9px}
-.shop:not([data-scene='0']) .hint svg{display:none}
+.hint[hidden]+.dots{margin-top:0}
 .shop:not([data-scene='0']) .under{justify-content:space-between}.film{margin-inline-start:auto}
 .model[inert]{pointer-events:none}.shop .photo.isolated{object-fit:contain}
 @media(max-width:940px),(max-aspect-ratio:9/10){.view{position:absolute;bottom:93px;inset-inline-start:0;text-underline-offset:2px;font-size:11px}.palette{position:relative}.shop[data-scene='0'] .view{margin:0;white-space:nowrap}}
@@ -186,7 +186,6 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
       <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
       <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-      <symbol id="orbit" viewBox="0 0 32 22"><path d="M11 17C5 16 2 13 2 11c0-4 7-7 14-7s14 3 14 7c0 3-5 6-12 6m4-4-4 4 4 4"/></symbol>
       <symbol id="gift" viewBox="0 0 24 24"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C1 8 5 0 9 4q2 2 3 4c11 0 7-8 3-4q-2 2-3 4"/></symbol>
       <symbol id="more" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     </svg>
@@ -238,12 +237,12 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
         </div>
         <div class="under">
           <div class="palette">
-            <button data-open="finish" class="shade"><img class="swatch" data-asset="gris.webp" width="195" height="195" alt=""><span class="material-name" data-t="grey"></span></button>
+            <button data-open="finish" class="shade"><img class="swatch" data-asset="gris.webp" width="195" height="195" alt=""></button>
             <button class="view link" data-act="view" hidden></button>
             <button class="magnify" data-act="zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></button>
           </div>
           <div class="caption">
-            <button class="hint" data-act="interact"><svg><use href="#orbit"/></svg><span></span></button>
+            <button class="hint" data-act="interact" hidden></button>
             <div class="dots" dir="ltr"><button data-go="0"></button><button data-go="1"></button><button data-go="2"></button><button data-go="3"></button><button data-go="4"></button></div>
           </div>
           <button class="film" data-open="gallery"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 5"/></svg></span><span data-t="gallery"></span></button>
@@ -660,14 +659,14 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
   if (customElements.get('dar-atelier')) return;
   const phrases = {
     fr:{inside:'La matière', delivery:'Livraison', bag:'Mon panier', modelName:'Le matelas italien',bonusShort:'2 oreillers offerts', dimensions:'Dimensions (cm)',guide:'Guide des tailles',add:'Ajouter au panier',gallery:'Voir les images',
-      grey:'Gris',finish:'Le modèle gris',note:'Pour commander le modèle gris, confirmez sa disponibilité avec Dar Matelas. Le site de commande permet de choisir la taille uniquement.',
+      finish:'Le modèle gris',note:'Pour commander le modèle gris, confirmez sa disponibilité avec Dar Matelas. Le site de commande permet de choisir la taille uniquement.',
       photos:['Matelas italien gris','Tissu gris chiné et liseré blanc','Maille matelassée à motifs en éventail','Le matelas dans la chambre','Emballage en rouleau'],source:'Visuels de présentation',
-      hints:['Glissez pour tourner','Explorer les couches','Appuyez sur le tissu','Passer à la nuit','Dérouler le matelas'],again:'Revoir le rouleau',day:'Retour au soleil',empty:'Votre panier est vide.',total:'Total',back:'Continuer la visite',more:'Augmenter',less:'Diminuer',base:'Dessous du matelas',baseCopy:'La face inférieure repose sur votre sommier. Cette illustration sépare la housse du cœur en mousse pour montrer leur position.',turn:'Rotation du matelas',view:'Voir sur Dar Matelas',layer:'Coupe illustrative',
+      hints:['Fermer la loupe','Explorer les couches','Appuyez sur le tissu','Passer à la nuit','Dérouler le matelas'],again:'Revoir le rouleau',day:'Retour au soleil',empty:'Votre panier est vide.',total:'Total',back:'Continuer la visite',more:'Augmenter',less:'Diminuer',base:'Dessous du matelas',baseCopy:'La face inférieure repose sur votre sommier. Cette illustration sépare la housse du cœur en mousse pour montrer leur position.',turn:'Rotation du matelas',view:'Voir sur Dar Matelas',layer:'Coupe illustrative',
       rotate:'Tourner',above:'Vue de dessus',perspective:'Vue en perspective'},
     ar:{inside:'الخامات', delivery:'التوصيل',bag:'سلّتي',modelName:'الماطلة الإيطالية',bonusShort:'وسادتان هدية',dimensions:'المقاس (سم)',guide:'دليل المقاسات',add:'أضف إلى السلّة',gallery:'عرض الصور',
-      grey:'رمادي',finish:'الماطلة الرمادية',note:'يتيح موقع الطلب اختيار المقاس فقط. تواصل مع دار ماتلا لتأكيد توفر اللون الرمادي.',
+      finish:'الماطلة الرمادية',note:'يتيح موقع الطلب اختيار المقاس فقط. تواصل مع دار ماتلا لتأكيد توفر اللون الرمادي.',
       photos:['الماطلة الإيطالية الرمادية','قماش رمادي بحواف بيضاء','نسيج مبطن بنقوش المروحة','الماطلة في غرفة النوم','الماطلة مغلفة على شكل لفافة'],source:'صور توضيحية',
-      hints:['اسحب للتدوير','اكتشف الطبقات','اضغط على القماش','إضاءة ليلية','افرد الماطلة'],again:'شاهد اللفّة من جديد',day:'إضاءة نهارية',empty:'سلّتك فارغة.',total:'المجموع',back:'تابع التصفح',more:'زيادة',less:'تقليل',base:'الجهة السفلية للماطلة',baseCopy:'ترتكز الجهة السفلية على قاعدة السرير. يوضح هذا الرسم موضع الغطاء والقلب الإسفنجي.',turn:'تدوير الماطلة',view:'عرض على دار ماتلا',layer:'رسم توضيحي',rotate:'تدوير',above:'من الأعلى',perspective:'عرض جانبي'}
+      hints:['إغلاق العدسة','اكتشف الطبقات','اضغط على القماش','إضاءة ليلية','افرد الماطلة'],again:'شاهد اللفّة من جديد',day:'إضاءة نهارية',empty:'سلّتك فارغة.',total:'المجموع',back:'تابع التصفح',more:'زيادة',less:'تقليل',base:'الجهة السفلية للماطلة',baseCopy:'ترتكز الجهة السفلية على قاعدة السرير. يوضح هذا الرسم موضع الغطاء والقلب الإسفنجي.',turn:'تدوير الماطلة',view:'عرض على دار ماتلا',layer:'رسم توضيحي',rotate:'تدوير',above:'من الأعلى',perspective:'عرض جانبي'}
   };
   const {catalog,copy,views}=window.darCatalog;
   const phone='212637555390';
@@ -871,8 +870,8 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         $('.language span').textContent=lang==='fr'?'العربية':'Français';
         const [tag,a,b]=t.scenes[scenes[scene]];
         $('.tag span').textContent=tag;$('h1 span').textContent=a;$('h1 em').textContent=b;
-        $('.hint span').textContent=night?t.day:openRoll?t.again:t.hints[scene];
-        $('.hint svg').hidden=scene!==0;
+        $('.hint').hidden=scene===0&&!inspecting;
+        $('.hint').textContent=night?t.day:openRoll?t.again:t.hints[scene];
         label($('.shade'),t.finish);$('.fabric img').alt=t.photos[2];
         image.alt=t.finish+' · '+variants[selection].title;wrap.alt=t.scenes[1][4];
         all('[data-go]').forEach(el=>active(el,+el.dataset.go===scene));
@@ -884,7 +883,6 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         syncSpin();
         $('.magnify').hidden=scene!==0;
         label($('.magnify'),lang==='fr'?'Loupe sur le tissu':'تكبير النسيج');
-        if(inspecting)$('.hint span').textContent=lang==='fr'?'Fermer la loupe':'إغلاق العدسة';
         $('.palette').hidden=scene>=3;
       }
       const nearest=target=>target+Math.round((state.spin-target)/(2*Math.PI))*2*Math.PI;
