@@ -157,7 +157,12 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
 .shop[data-scene='1'] .spot{top:54%;left:56%}
 .shop[data-scene='0'] .view{margin-inline-start:9px}
 .shop:not([data-scene='0']) .hint svg{display:none}
-.shop:not([data-scene='0']) .under{justify-content:space-between}.film{margin-inline-start:auto}
+.shop:not([data-scene='0']) .under{justify-content:space-between}.media-actions{margin-inline-start:auto;display:flex;align-items:center;gap:12px}
+.auto-spin{display:grid;place-items:center;border-radius:50%;width:37px;height:37px;border:1px solid #30201566;position:relative}
+.auto-spin:before{content:'';position:absolute;inset:-5px;border-radius:50%}.auto-spin svg{width:16px;height:16px}
+.auto-spin[data-enabled=true] .play,.auto-spin[data-enabled=false] .pause{display:none}
+.auto-spin:hover{background:#fff7e966}.shop[data-scene='0']:has(.auto-spin[data-enabled=false]) .piece{animation-play-state:paused}
+@media(max-width:760px),(max-aspect-ratio:9/10){.auto-spin{width:33px;height:33px}}
 .model[inert]{pointer-events:none}.shop .photo.isolated{object-fit:contain}
 @media(max-width:940px),(max-aspect-ratio:9/10){.view{position:absolute;bottom:93px;inset-inline-start:0;text-underline-offset:2px;font-size:11px}.palette{position:relative}.shop[data-scene='0'] .view{margin:0;white-space:nowrap}}
 @media(max-width:760px),(max-aspect-ratio:9/10){.shop[data-scene='0'] .view{display:none}.sizes i{width:calc((100% - 6px) / var(--count))}.exhibit .circle{bottom:57px}.hint{margin-bottom:7px}.dots button{padding-inline:7px;height:25px}.swatch:before,.film:before{position:absolute;content:'';inset:-5px;border-radius:50%}.film{position:relative}.spot{width:34px;height:34px}.close{width:42px;height:42px}.palette{gap:14px}}
@@ -246,7 +251,10 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
             <button class="hint" data-act="interact"><svg><use href="#orbit"/></svg><span></span></button>
             <div class="dots" dir="ltr"><button data-go="0"></button><button data-go="1"></button><button data-go="2"></button><button data-go="3"></button><button data-go="4"></button></div>
           </div>
-          <button class="film" data-open="gallery"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 5"/></svg></span><span data-t="gallery"></span></button>
+          <div class="media-actions">
+            <button class="auto-spin" data-act="spin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/><path class="play" d="M7 4v16l12-8Z" fill="currentColor"/></svg></button>
+            <button class="film" data-open="gallery"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 5"/></svg></span><span data-t="gallery"></span></button>
+          </div>
         </div>
       </section>
       <section class="purchase">
@@ -257,7 +265,7 @@ summary,.list,.line{border-top:1px solid #4530212f;justify-content:space-between
         </div>
         <div class="action"><div class="price" dir="ltr" aria-live="polite"></div>
           <div class="buy-actions" dir="ltr">
-            <button class="add primary" data-act="add"><svg aria-hidden="true"><use href="#bag"/></svg><span data-t="order" dir="auto"></span></button>
+            <button class="add primary" data-open="buy"><svg aria-hidden="true"><use href="#bag"/></svg><span data-t="order" dir="auto"></span></button>
             <a class="primary wa-order" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
           </div>
         </div>
@@ -545,7 +553,7 @@ window.darPose = function({width=1.6,length=2,spin=-.62,split=0,roll=0,overhead=
 
 </script>
 <script>// A Shopify cart is created only on the merchant's own storefront. Checkout confirms the order.
-window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,draft}){
+window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,draft,single}){
   const text=(fr,ar)=>lang==='ar'?ar:fr;
   const fields=[
     ['name','الاسم الكامل','Nom Complet','person','name',80],
@@ -559,14 +567,14 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
   const direct=(hosted?'':'https://darmatelas.ma')+'/cart/'+lines;
   const preview=text('Démonstration : aucune commande ne sera envoyée.','عرض تجريبي: لن يتم إرسال أي طلب.');
   const next=text('Confirmez ensuite sur Shopify et choisissez le paiement à la livraison.','أكّد طلبك في الخطوة التالية واختر الدفع عند الاستلام.');
-  const edit=text('Modifier le panier','تعديل السلّة');
+  const edit=single?text('Changer la taille','تغيير المقاس'):text('Modifier le panier','تعديل السلّة');
   const content=dialog.querySelector('.content');
   content.innerHTML=`<p class="order-intro" dir="rtl" lang="ar">يرجى ملء الاستمارة لإتمام الطلب والدفع عند الاستلام</p>
     <div class="order-lines" dir="ltr">${rows.map(({v,qty,photo})=>`<div class="order-line">
     <div class="mini"><img src="${art(photo)}" alt="${esc(t.finish+' · '+v.title)}"><b>${qty}</b></div>
     <div><strong dir="auto">${esc(text(dialog.getRootNode().host.dataset.title||'Matelas Roulé Italien – Haute Densité',t.model))}</strong><br><span>${esc(v.title)}</span></div>
     <strong>${currency==='MAD'?'Dh ':''}${amount(v.price*qty)}</strong></div>`).join('')}</div>
-    <div class="edit-order"><span>${rows.length>1?`${t.total} · <bdi>${amount(total)}</bdi>`:`<svg aria-hidden="true"><use href="#gift"/></svg>${t.bonusShort}`}</span><button data-open="bag" class="link">${edit}</button></div>
+    <div class="edit-order"><span>${rows.length>1?`${t.total} · <bdi>${amount(total)}</bdi>`:`<svg aria-hidden="true"><use href="#gift"/></svg>${t.bonusShort}`}</span><button data-open="${single?'buySize':'bag'}" class="link">${edit}</button></div>
     <form class="delivery-form" novalidate>
       <div class="validation" tabindex="-1" role="alert" hidden></div>
       ${fields.map(([key,ar,fr,icon,auto,max])=>`<div class="field" dir="ltr">
@@ -575,7 +583,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         <small id="error-${key}" dir="auto"></small></div></div>`).join('')}
       <button type="submit" class="send-order" dir="ltr"><svg aria-hidden="true"><use href="#cart"/></svg><span dir="rtl" lang="ar">اضغط هنا للطلب<small>الدفع عند الاستلام</small></span></button>
       <div class="checkout-note" role="status">${hosted?next:preview}</div>
-      <div class="recovery" hidden><a href="${esc(direct)}">${text('Continuer sur Shopify sans préremplissage','المتابعة إلى Shopify وإدخال البيانات هناك')}</a></div>
+      <div class="recovery" hidden>${single?'':`<a href="${esc(direct)}">${text('Continuer sur Shopify sans préremplissage','المتابعة إلى Shopify وإدخال البيانات هناك')}</a>`}</div>
     </form>`;
   const form=content.querySelector('form'),send=form.querySelector('.send-order'),status=form.querySelector('[role=status]');
   const summary=form.querySelector('.validation'),recovery=form.querySelector('.recovery');
@@ -610,7 +618,8 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       form.innerHTML=`<section class="demo-result" tabindex="-1" role="status"><h3>${text('Formulaire validé','تم التحقق من البيانات')}</h3><p>${preview}</p><bdi>${amount(total)}</bdi><a class="primary" href="${esc(rows.length===1&&rows[0].qty===1?product+'?variant='+rows[0].v.id:direct)}" target="_blank" rel="noopener noreferrer">${t.view}</a><button class="link" data-act="close">${t.back}</button></section>`;
       form.firstElementChild.focus();return;
     }
-    send.disabled=true;recovery.hidden=true;status.textContent=text('Ouverture de Shopify…','جارٍ فتح صفحة التأكيد…');
+    const editButton=content.querySelector('.edit-order button');
+    send.disabled=editButton.disabled=true;recovery.hidden=true;status.textContent=text('Ouverture de Shopify…','جارٍ فتح صفحة التأكيد…');
     const values=Object.fromEntries(new FormData(form));
     const [firstName,...rest]=values.name.trim().split(/\s+/),phone='+212'+number(values.phone).slice(1);
     const deliveryAddress={firstName,lastName:rest.join(' '),city:values.city.trim(),address1:values.address.trim(),countryCode:'MA',phone};
@@ -624,16 +633,17 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       const r=await fetch('/api/2026-07/graphql.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:{input}}),signal:controller.signal});
       if(!r.ok)throw Error();
       const result=(await r.json()).data?.cartCreate,cart=result?.cart;
-      if(!cart||result.userErrors.length||!input.lines.every(item=>cart.lines.nodes.some(line=>line.merchandise.id===item.merchandiseId&&line.quantity===item.quantity)))throw Error();
+      if(!cart||result.userErrors.length||cart.lines.nodes.length!==input.lines.length||!input.lines.every(item=>cart.lines.nodes.some(line=>line.merchandise.id===item.merchandiseId&&line.quantity===item.quantity)))throw Error();
       const target=new URL(cart.checkoutUrl);
       if(target.protocol!=='https:')throw Error();
       if(form.isConnected&&dialog.open){
-        window.addEventListener('pageshow',()=>{send.disabled=false;status.textContent=next},{once:true});
+        window.addEventListener('pageshow',()=>{send.disabled=editButton.disabled=false;status.textContent=next},{once:true});
         location.assign(target.href);
       }
     }catch{
-      status.textContent=text('Commande non confirmée. Vérifiez la disponibilité et réessayez ou continuez sur Shopify.','لم يتم تأكيد الطلب. تحقق من التوفر وأعد المحاولة أو تابع إلى Shopify.');
-      send.disabled=false;recovery.hidden=false;
+      status.textContent=single?text('Commande non confirmée. Vérifiez la disponibilité et réessayez.','لم يتم تأكيد الطلب. تحقق من التوفر وأعد المحاولة.'):
+        text('Commande non confirmée. Vérifiez la disponibilité et réessayez ou continuez sur Shopify.','لم يتم تأكيد الطلب. تحقق من التوفر وأعد المحاولة أو تابع إلى Shopify.');
+      send.disabled=editButton.disabled=false;recovery.hidden=single;
     }finally{clearTimeout(timeout)}
   };
 };
@@ -714,7 +724,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         else if(state.overhead>0){kind='above';count=18;i=Math.round(17*state.overhead)}
         else if(state.depth>.001){kind='press';count=30;i=Math.min(29,Math.round(29*state.depth/.119))}
         const prefix=kind+'-';
-        if(kind==='turn'&&Math.abs(state.spin-nearest(angle()))<.0437){
+        if(kind==='turn'&&!spinning&&Math.abs(state.spin-nearest(angle()))<.0437){
           requested='';sequence.dataset.frame=prefix+i;
           image.hidden=false;sequence.hidden=true;return;
         }
@@ -815,6 +825,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         $('.add').disabled=cartBusy||!v.available;
         $('.add span').textContent=v.available?t.order:t.sold;
         if(animate){
+          delaySpin(1800);
           if(scene>1)go(0);
           gsap.fromTo($('.price'),{y:7,opacity:.15},{y:0,opacity:1,duration:time(.35),overwrite:true});
         }
@@ -839,6 +850,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         label($('.film'),t.gallery);label($('.close'),t.close);label($('.bag'),t.bag+' · '+$('.bag b').textContent);
         label($('.sizes'),t.dimensions);label(model,t.turn);label($('.spot'),t.scenes[scenes[scene]][4]);
         $('.view').textContent=above?t.perspective:t.above;
+        syncSpin();
         $('.magnify').hidden=scene!==0;
         label($('.magnify'),lang==='fr'?'Loupe sur le tissu':'تكبير النسيج');
         if(inspecting)$('.hint span').textContent=lang==='fr'?'Fermer la loupe':'إغلاق العدسة';
@@ -847,6 +859,34 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       const nearest=target=>target+Math.round((state.spin-target)/(2*Math.PI))*2*Math.PI;
       const lens=$('.loupe'),detail=$('.loupe img');
       let inspecting=false, tapTimer=0, previousTap=null, holdTimer=0;
+      const spinButton=$('.auto-spin');
+      let autoSpin=!reduce.matches,visible=false,spinning=false,resumeAt=0;
+      function delaySpin(ms=2800){resumeAt=performance.now()+ms;spinning=false}
+      // Keep hand gestures and scene tweens in sole control of the same angle.
+      function spinTick(_,delta){
+        if(drag||!lens.hidden||previousTap||(!renderer&&!usingFrames)||gsap.isTweening(state)||performance.now()<resumeAt){
+          spinning=false;return;
+        }
+        spinning=true;
+        const before=state.spin;
+        state.spin+=Math.min(delta,100)*Math.PI*2/30000;
+        const turnFrame=a=>Math.round((a+.62)*36/Math.PI);
+        if(!usingFrames||turnFrame(before)!==turnFrame(state.spin))redraw();
+      }
+      function syncSpin(){
+        spinButton.hidden=scene!==0||above||inspecting;
+        spinButton.dataset.enabled=autoSpin;
+        spinButton.title=lang==='ar'?(autoSpin?'إيقاف الدوران التلقائي':'تشغيل الدوران التلقائي'):
+          (autoSpin?'Suspendre la rotation automatique':'Activer la rotation automatique');
+        label(spinButton,spinButton.title);
+        gsap.ticker.remove(spinTick);spinning=false;
+        if(autoSpin&&!spinButton.hidden&&visible&&!document.hidden&&!dialog.open&&thisHost.isConnected)gsap.ticker.add(spinTick);
+      }
+      function motionChanged(){autoSpin=!reduce.matches;syncSpin()}
+      const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncSpin()});
+      viewport.observe(model);
+      reduce.addEventListener('change',motionChanged);
+      document.addEventListener('visibilitychange',syncSpin);
       function moveLens(x=.5,y=.44,u=x,v=y){
         const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
         lens.style.left=`${clamp(x,.14,.86)*100}%`;lens.style.top=`${clamp(y,.2,.8)*100}%`;
@@ -921,6 +961,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         updateText();
       }
       function turn(by){
+        delaySpin();
         if(usingFrames&&above){above=false;pose({overhead:0});updateText()}
         pose({spin:state.spin+by},.68);
       }
@@ -997,6 +1038,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       };
       model.onpointerup=e=>{
         if(!drag||!e.isPrimary)return;
+        delaySpin();
         clearTimeout(holdTimer);
         const {x,y,rect,moved,held,velocity,lastTime}=drag;drag=null;
         if(held)pose({depth:0},.65,'power2.out');
@@ -1016,6 +1058,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       model.onlostpointercapture=model.onpointercancel=()=>{endHover();if(drag){cancelGesture();pose({depth:0},.4)}};
       model.onkeydown=e=>{
         if(['ArrowLeft','ArrowRight','Home','End','Enter',' '].includes(e.key)){
+          delaySpin();
           e.stopPropagation();e.preventDefault();
           if(e.key==='Home'||e.key==='End')pose({spin:e.key==='Home'?0:Math.PI*2});
           else turn((e.key==='ArrowLeft'?-1:1)*Math.PI/6);
@@ -1058,6 +1101,9 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       };
       window.addEventListener('blur',endHover);
       window.addEventListener('keydown',keys);this.clean=()=>{
+        viewport.disconnect();gsap.ticker.remove(spinTick);
+        reduce.removeEventListener('change',motionChanged);
+        document.removeEventListener('visibilitychange',syncSpin);
         window.removeEventListener('pageshow',restoreCart);
         window.removeEventListener('blur',endHover);
         resize.disconnect();resolution.disconnect();clearTimeout(settleTimer);
@@ -1154,7 +1200,9 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         if(cartBusy)return `<p role="status">${lang==='ar'?'جارٍ تحديث السلّة…':'Mise à jour du panier…'}</p>`;
         const notice=cartError?`<p role="alert">${esc(cartError)}</p>`:'';
         if(fullCart)return notice+`<a class="primary" href="${esc(storeCart)}">${lang==='ar'?'عرض السلّة كاملة':'Voir le panier complet'} (${cartCount})</a>`+back;
-        if(!rows.length)return notice+`<p>${t.empty}</p>`+back;
+        const chosen=variants[selection];
+        const addSelected=chosen.available?`<button class="primary secondary" data-act="add">${t.add} · <bdi dir="ltr">${esc(chosen.title)}</bdi></button>`:'';
+        if(!rows.length)return notice+`<p>${t.empty}</p>`+addSelected+back;
         const sum=rows.reduce((n,{qty,v})=>n+v.price*qty,0);
         const message=t.hello+' : '+rows.map(({v,qty})=>`${qty} × ${v.title}`).join(', ')+` — ${money(sum)}.`+(lang==='fr'?' Pouvez-vous confirmer la disponibilité du modèle gris ?':' هل اللون الرمادي متوفر؟');
         return notice+rows.map(({i,v,qty})=>`<div class="line">
@@ -1164,7 +1212,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         </div>`).join('')+`<div class="row" aria-live="polite">${t.total}<bdi dir="ltr">${money(sum)}</bdi></div>
         <p>${t.free} · ${t.cod}</p>
         <button class="primary order" data-open="checkout">${lang==='ar'?'إتمام الطلب':'Finaliser la commande'}</button>
-        <a class="primary whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phone}?text=${encodeURIComponent(message)}"><svg aria-hidden="true"><use href="#wa"/></svg>${t.message}</a>${back}`;
+        <a class="primary whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phone}?text=${encodeURIComponent(message)}"><svg aria-hidden="true"><use href="#wa"/></svg>${t.message}</a>${addSelected}${back}`;
       }
       const list=(attr,name)=>`<button class="list" ${attr}>${name}</button>`;
       const details=([name,desc],i)=>`<details ${i===0?'open':''}><summary>${name}</summary><p>${desc}</p></details>`;
@@ -1196,11 +1244,13 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
       });
       let deliveryDraft={};
       function panel(key){
+        const single=key==='buy';
+        if(single&&!variants[selection].available)return;
         if(key==='checkout'&&(cartBusy||fullCart||!basket.size))return;
         endHover();
         const prior=dialog.querySelector('form.delivery-form');
-        if(prior&&key==='bag')deliveryDraft=Object.fromEntries(new FormData(prior));
-        // EasySell creates this hook button in the light DOM when the popup is ready.
+        if(prior&&(key==='bag'||key==='buySize'))deliveryDraft=Object.fromEntries(new FormData(prior));
+        // EasySell writes to the session cart. Only use it for explicit basket checkout.
         if(key==='checkout'&&hosted&&basket.size===1){
           const form=thisHost.parentElement.querySelector('form[data-dar-cod]');
           const trigger=form?.querySelector('.es-popup-button');
@@ -1216,7 +1266,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         const contact=`<a class="primary" href="https://wa.me/${phone}" target="_blank" rel="noopener">${t.chat}</a><a class="primary secondary" href="tel:+${phone}" dir="ltr">+212 637 555 390</a>`;
         if(key==='faq'){heading=t.questions;html=t.answers.map(details).join('')+contact}
         if(key==='menu'){heading='Dar Matelas';html=scenes.map((v,i)=>list(`data-go="${i}"`,t.scenes[v][0])).join('')+list('data-open="finish"',t.finish)+list('data-open="faq"',t.faq)+contact}
-        if(key==='sizes'){heading=t.guide;html=`<p>${t.answers[0][1]}</p>`+variants.map((v,i)=>list(`data-size="${i}" ${v.available?'':'disabled'}`,`<bdi dir="ltr">${esc(v.title)} · ${v.available?money(v.price):t.sold}</bdi>`)).join('')}
+        if(key==='sizes'||key==='buySize'){heading=t.guide;html=`<p>${t.answers[0][1]}</p>`+variants.map((v,i)=>list(`data-size="${i}" ${key==='buySize'?'data-buy-size':''} ${v.available?'':'disabled'}`,`<bdi dir="ltr">${esc(v.title)} · ${v.available?money(v.price):t.sold}</bdi>`)).join('')}
         if(key==='finish'){
           heading=t.finish;
           html=`<img class="photo" src="${art('detail')}" alt="${t.photos[1]}"><p>${t.note}</p>`+list('data-open="gallery"',t.gallery)+contact;
@@ -1236,15 +1286,20 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         }
         if(key==='bag'){heading=t.bag;html=basketHTML()}
         dialog.classList.toggle('basket',key==='bag');
-        if(key==='checkout'){
+        const checkout=single||key==='checkout';
+        if(checkout){
           heading=lang==='ar'?'تأكيد الطلب':'Votre commande';html='';
         }
-        dialog.classList.toggle('checkout',key==='checkout');
+        dialog.classList.toggle('checkout',checkout);
         $('#heading').lang=lang;
         dialog.classList.toggle('gallery',key==='gallery');
         $('#heading').textContent=heading;$('.content').innerHTML=html;dialog.scrollTop=0;
-        if(key==='checkout')window.darOrder({dialog,lang,t,hosted,currency,art,esc,product,draft:deliveryDraft,rows:[...basket].map(([i,qty])=>({v:variants[i],qty,photo:photo(variants[i])}))});
-        if(key==='checkout')deliveryDraft={};
+        if(checkout){
+          const items=single?[[selection,1]]:[...basket];
+          const rows=items.map(([i,qty])=>({v:variants[i],qty,photo:photo(variants[i])}));
+          window.darOrder({dialog,lang,t,hosted,currency,art,esc,product,draft:deliveryDraft,rows,single});
+          deliveryDraft={};
+        }
         if(key==='gallery'){
           showPhoto(scene);
           const box=$('.photo-zoom');
@@ -1257,9 +1312,9 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
             if(e.pointerType==='mouse'&&box.hasAttribute('data-fabric'))box.setAttribute('aria-pressed','false');
           };
         }
-        if(!dialog.open){dialog.showModal();gsap.fromTo(dialog,{opacity:0,y:25,scale:.96},{opacity:1,y:0,scale:1,duration:time(.32),overwrite:true})}
+        if(!dialog.open){dialog.showModal();syncSpin();gsap.fromTo(dialog,{opacity:0,y:25,scale:.96},{opacity:1,y:0,scale:1,duration:time(.32),overwrite:true})}
       }
-      dialog.addEventListener('close',()=>{if(!dialog.open){deliveryDraft={};$('.content').replaceChildren()}});
+      dialog.addEventListener('close',()=>{if(!dialog.open){deliveryDraft={};$('.content').replaceChildren();syncSpin()}});
       dialog.onclick=e=>{
         const r=dialog.getBoundingClientRect();
         if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
@@ -1270,7 +1325,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
         const d=el.dataset;
         if(d.go!=null){dialog.close();go(+d.go)}
         if(d.move)go(scene+Number(d.move));
-        if(d.size!=null){dialog.close();updateSize(+d.size)}
+        if(d.size!=null){updateSize(+d.size);if(d.buySize!=null)panel('buy');else dialog.close()}
         if(d.open)panel(d.open);
         if(d.photo!=null)showPhoto(+d.photo);
         if(d.qty!=null)updateCart(+d.qty,Number(d.change));
@@ -1279,6 +1334,7 @@ window.darOrder = function({dialog,lang,t,hosted,currency,art,esc,product,rows,d
             focusPhoto(e.detail?e:null);
             el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');break;
           case 'lang':lang=lang==='fr'?'ar':'fr';updateText();updateSize(selection,false);break;
+          case 'spin':autoSpin=!autoSpin;resumeAt=0;syncSpin();break;
           case 'view':dialog.close();cancelGesture();if(inspecting)inspect(false);above=!above;pose({overhead:+above,spin:nearest(above?0:angle())},.94);updateText();break;
           case 'zoom':cancelGesture();inspect(!inspecting);break;
           case 'interact':interact();break;
